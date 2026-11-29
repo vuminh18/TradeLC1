@@ -1,0 +1,118 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #16253a;
+  background: #f2f5fa;
+  color-scheme: light;
+  line-height: 1.5;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(155deg, #e9f1fb 0%, #f7f9fc 65%);
+}
+
+#root { padding: 24px 12px; }
+
+main h1 {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 7vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  color: #112d50;
+}
+
+main h2 {
+  margin: 28px 0 10px;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+
+main p {
+  color: #465970;
+  overflow-wrap: anywhere;
+}
+
+main form,
+main section {
+  padding: 24px;
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(17, 45, 80, 0.06);
+}
+
+main form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+main form label {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main form label:nth-of-type(-n+3),
+main form label:last-of-type,
+main form > button {
+  grid-column: 1 / -1;
+}
+
+main input,
+main textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #bbcadd;
+  border-radius: 8px;
+  background: #f9fbfd;
+  color: #16253a;
+  font: inherit;
+  font-weight: 400;
+}
+
+main textarea { min-height: 78px; resize: vertical; }
+
+main button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #17477b;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main button:hover:not(:disabled) { background: #11365e; }
+
+main button:disabled {
+  background: #e1e8f0;
+  color: #4b5e76;
+  cursor: default;
+}
+
+main :is(input, textarea, button, a):focus-visible {
+  outline: 2px solid #3479c8;
+  outline-offset: 3px;
+}
+
+main section {
+  margin-top: 18px;
+  border-left: 4px solid #287657;
+}
+
+main section h2 { margin-top: 0; }
+main a { color: #17477b; font-weight: 600; }
+
+@media (max-width: 540px) {
+  #root { padding: 0; }
+  main form { grid-template-columns: 1fr; }
+  main form, main section { padding: 16px; }
+}
